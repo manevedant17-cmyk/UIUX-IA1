@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>KPI Card — Microinteractions Demo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="wrap">
+    <h1 class="title">Mini Metrics Dashboard</h1>
+
+    <section class="kpi-wrapper">
+      <div class="kpi-card" id="kpiCard" aria-live="polite">
+        <div class="kpi-inner">
+          <!-- FRONT -->
+          <div class="kpi-front" id="kpiFront">
+            <div class="kpi-top">
+              <div class="kpi-label">Active Users</div>
+              <button class="details-btn" id="flipBtn" aria-label="Show details">Details</button>
+            </div>
+
+            <div class="kpi-body">
+              <div class="kpi-value" id="kpiValue" aria-hidden="true">0</div>
+
+              <div class="kpi-meta">
+                <div class="delta" id="delta">
+                  <span class="delta-arrow" id="deltaArrow">▲</span>
+                  <span class="delta-percent" id="deltaPercent">0.0%</span>
+                </div>
+                <div class="sparkline" aria-hidden="true">
+                  <!-- svg sparkline -->
+                  <svg id="spark" viewBox="0 0 100 30" preserveAspectRatio="none" role="img" aria-hidden="true">
+                    <path id="sparkPath" d="" fill="none" stroke-linecap="round" stroke-width="2"></path>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="kpi-sub">Updated just now</div>
+            </div>
+          </div>
+
+          <!-- BACK -->
+          <div class="kpi-back" id="kpiBack" aria-hidden="true">
+            <h3>Filters</h3>
+            <div class="filters">
+              <div class="filter-group">
+                <div class="fg-title">Timeframe</div>
+                <label><input type="radio" name="tf" value="1" checked> Today</label>
+                <label><input type="radio" name="tf" value="7"> 7 days</label>
+                <label><input type="radio" name="tf" value="30"> 30 days</label>
+              </div>
+
+              <div class="filter-group">
+                <div class="fg-title">Segment</div>
+                <label><input type="checkbox" name="seg" value="all" checked> All</label>
+                <label><input type="checkbox" name="seg" value="mobile"> Mobile</label>
+                <label><input type="checkbox" name="seg" value="desktop"> Desktop</label>
+              </div>
+            </div>
+
+            <div class="back-actions">
+              <button id="applyBtn" class="apply-btn">Apply</button>
+              <button id="closeBtn" class="close-btn">Close</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <p class="hint">Tip: change filters and hit <strong>Apply</strong> to animate the KPI and sparkline. Click <strong>Details</strong> to flip the card.</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
